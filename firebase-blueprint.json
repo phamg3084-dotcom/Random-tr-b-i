@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "A classmate or group member eligible for blackboard duty.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Member display name (1-80 characters)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note such as seating, preference, or exemption reason (0-160 characters)."
+        },
+        "groupTag": {
+          "type": "string",
+          "description": "Optional group or team label such as Tổ 1 (0-40 characters)."
+        },
+        "present": {
+          "type": "boolean",
+          "description": "Whether the member is present and eligible for duty."
+        },
+        "dutyCount": {
+          "type": "integer",
+          "description": "Total completed blackboard duty turns (0-10000)."
+        },
+        "lastDutyAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp of last confirmed duty turn (FieldValue.serverTimestamp())."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "present",
+        "dutyCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DutyHistory": {
+      "title": "DutyHistory",
+      "description": "An immutable log record of a confirmed blackboard duty selection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "memberIds": {
+          "type": "array",
+          "description": "List of selected member document IDs (1-10 items)."
+        },
+        "memberNames": {
+          "type": "array",
+          "description": "Snapshot list of selected member display names matching memberIds length (1-10 items)."
+        },
+        "pickMode": {
+          "type": "string",
+          "enum": ["RANDOM", "AI"],
+          "description": "Method used to select the members."
+        },
+        "aiPrompt": {
+          "type": "string",
+          "description": "Optional prompt or criteria supplied to the AI picker (0-300 characters)."
+        },
+        "aiReason": {
+          "type": "string",
+          "description": "Optional explanation or fun message returned by AI (0-600 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Selection confirmation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "memberIds",
+        "memberNames",
+        "pickMode",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "User-scoped roster of members eligible for blackboard duty."
+    },
+    "/users/{userId}/history/{recordId}": {
+      "schema": { "$ref": "#/entities/DutyHistory" },
+      "description": "User-scoped chronological history of confirmed blackboard duty assignments."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Trực Bảng",
+  "description": "Ứng dụng chọn người trực bảng ngẫu nhiên thông minh, tích hợp AI đề xuất công bằng và lưu lịch sử phân công.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

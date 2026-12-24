@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trực Bảng</string>
+    <string name="tab_picker">Quay số</string>
+    <string name="tab_roster">Danh sách</string>
+    <string name="tab_history">Lịch sử</string>
+    <string name="auth_title">Chọn người trực bảng thông minh</string>
+    <string name="auth_subtitle">Quay ngẫu nhiên cực vui hoặc nhờ AI đề xuất công bằng kèm lời dẫn hài hước. Đăng nhập để lưu danh sách và lịch sử của lớp bạn.</string>
+    <string name="auth_google_button">Đăng nhập bằng Google</string>
+    <string name="auth_feature_random">Quay ngẫu nhiên mượt mà, ưu tiên công bằng</string>
+    <string name="auth_feature_ai">AI Gemini đề xuất thông minh theo yêu cầu riêng</string>
+    <string name="auth_feature_sync">Lưu danh sách lớp &amp; lịch sử trên đám mây</string>
+    <string name="mode_random">Ngẫu nhiên</string>
+    <string name="mode_ai">AI chọn</string>
+    <string name="btn_spin">Quay ngay</string>
+    <string name="btn_ai_pick">Nhờ AI chọn</string>
+    <string name="btn_confirm">Xác nhận trực bảng</string>
+    <string name="btn_reroll">Chọn lại</string>
+    <string name="btn_add_member">Thêm thành viên</string>
+    <string name="btn_sign_out">Đăng xuất</string>
+    <string name="cd_hero_illustration">Minh họa bảng xanh lớp học và vòng quay chọn người trực bảng</string>
+    <string name="cd_empty_roster">Minh họa danh sách lớp trống</string>
+    <string name="cd_account_menu">Tài khoản</string>
+    <string name="cd_decrease_count">Giảm số người chọn</string>
+    <string name="cd_increase_count">Tăng số người chọn</string>
+    <string name="cd_edit_member">Chỉnh sửa thành viên</string>
+    <string name="cd_delete_member">Xóa thành viên</string>
+    <string name="cd_delete_history">Xóa bản ghi lịch sử</string>
+    <string name="cd_clear_search">Xóa từ khóa tìm kiếm</string>
+    <string name="cd_reset_counts">Đặt lại số lượt trực</string>
+    <string name="cd_refresh">Thử lại</string>
+</resources>
